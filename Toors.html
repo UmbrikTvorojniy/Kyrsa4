@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Каталог туров | Туристическое агентство</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f5f5f5;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .navbar {
+            background-color: #1e3a8a;
+            width: 100%;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .logo {
+            color: white;
+            font-size: 1.5rem;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-size: 1.1rem;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            opacity: 0.8;
+            text-decoration: underline;
+        }
+
+        .main-content {
+            flex: 1;
+            padding: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        .page-title {
+            background-color: #1e3a8a;
+            color: white;
+            padding: 1rem 2rem;
+            border-radius: 12px;
+            margin-bottom: 3rem;
+            text-align: center;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .page-title h1 {
+            font-size: 2rem;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+        }
+
+        .tours-catalog {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 2rem;
+        }
+
+        .tour-card {
+            background-color: #e5e7eb;
+            border-radius: 16px;
+            overflow: hidden;
+            width: 100%;
+            max-width: 350px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            cursor: pointer;
+            text-decoration: none;
+            display: block;
+            color: inherit;
+        }
+
+        .tour-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.15);
+        }
+
+        .tour-card:hover .card-image img {
+            transform: scale(1.05);
+        }
+
+        .card-image {
+            width: 100%;
+            height: 220px;
+            overflow: hidden;
+            background-color: #cbd5e1;
+        }
+
+        .card-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: all 0.3s ease;
+        }
+
+        .card-content {
+            padding: 1.5rem;
+        }
+
+        .tour-title {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: #1f2937;
+            margin-bottom: 0.5rem;
+        }
+
+        .tour-destination {
+            font-size: 1rem;
+            color: #4b5563;
+            margin-bottom: 1rem;
+            font-weight: 500;
+        }
+
+        .tour-price {
+            font-size: 1.6rem;
+            font-weight: 800;
+            color: #1e3a8a;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .price-number {
+            font-size: 1.8rem;
+        }
+
+        .price-currency {
+            font-size: 1.3rem;
+            font-weight: 600;
+        }
+
+        .footer {
+            background-color: #1e3a8a;
+            width: 100%;
+            padding: 1.5rem 2rem;
+            text-align: center;
+            color: white;
+            margin-top: auto;
+            font-size: 1rem;
+            line-height: 1.5;
+        }
+
+        @media (max-width: 768px) {
+            .navbar {
+                flex-direction: column;
+                gap: 1rem;
+                padding: 1rem;
+            }
+            .logo {
+                font-size: 1.3rem;
+            }
+            .nav-links {
+                gap: 1.5rem;
+            }
+            .main-content {
+                padding: 1.5rem;
+            }
+            .page-title h1 {
+                font-size: 1.6rem;
+            }
+            .tour-card {
+                max-width: 320px;
+            }
+            .footer {
+                padding: 1rem;
+                font-size: 0.9rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .nav-links {
+                gap: 1rem;
+            }
+            .nav-links a {
+                font-size: 1rem;
+            }
+            .page-title h1 {
+                font-size: 1.4rem;
+            }
+            .tour-title {
+                font-size: 1.2rem;
+            }
+            .tour-price {
+                font-size: 1.4rem;
+            }
+            .price-number {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="logo">
+            🧳 Туристическое агентство
+        </div>
+        <ul class="nav-links">
+            <li><a href="Main.html">Главная</a></li>
+            <li><a href="Toors.html" style="text-decoration: underline; opacity: 0.9;">Туры</a></li>
+            <li><a href="About.html">О нас</a></li>
+        </ul>
+    </nav>
+
+    <main class="main-content">
+        <div class="page-title">
+            <h1>Каталог туров</h1>
+        </div>
+
+        <div class="tours-catalog">
+            <a href="Greece.html" class="tour-card">
+                <div class="card-image">
+                    <img src="photo-1664112732671-877dc0030ba7.jpg" 
+                         alt="Экскурсионный тур в Грецию"
+                         onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22400%22 height=%22220%22 viewBox=%220 0 400 220%22%3E%3Crect width=%22400%22 height=%22220%22 fill=%22%23333%22/%3E%3Ctext x=%2250%25%22 y=%2250%25%22 text-anchor=%22middle%22 fill=%22white%22%3EGreece%3C/text%3E%3C/svg%3E'">
+                </div>
+                <div class="card-content">
+                    <h3 class="tour-title">Экскурсионный тур</h3>
+                    <p class="tour-destination">🇬🇷 Греция</p>
+                    <div class="tour-price">
+                        <span class="price-number">35 000</span>
+                        <span class="price-currency">₽</span>
+                    </div>
+                </div>
+            </a>
+
+            <a href="Switzerland.html" class="tour-card">
+                <div class="card-image">
+                    <img src="photo-1692913716030-7fb26a91de03.jpg" 
+                         alt="Горнолыжный отдых в Швейцарии"
+                         onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22400%22 height=%22220%22 viewBox=%220 0 400 220%22%3E%3Crect width=%22400%22 height=%22220%22 fill=%22%23333%22/%3E%3Ctext x=%2250%25%22 y=%2250%25%22 text-anchor=%22middle%22 fill=%22white%22%3ESwitzerland%3C/text%3E%3C/svg%3E'">
+                </div>
+                <div class="card-content">
+                    <h3 class="tour-title">Горнолыжный отдых</h3>
+                    <p class="tour-destination">🇨🇭 Швейцария</p>
+                    <div class="tour-price">
+                        <span class="price-number">95 000</span>
+                        <span class="price-currency">₽</span>
+                    </div>
+                </div>
+            </a>
+
+            <a href="Maldives.html" class="tour-card">
+                <div class="card-image">
+                    <img src="photo-1568727174680-7ae330b15345.jpg" 
+                         alt="Отдых на Мальдивах"
+                         onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22400%22 height=%22220%22 viewBox=%220 0 400 220%22%3E%3Crect width=%22400%22 height=%22220%22 fill=%22%23333%22/%3E%3Ctext x=%2250%25%22 y=%2250%25%22 text-anchor=%22middle%22 fill=%22white%22%3EMaldives%3C/text%3E%3C/svg%3E'">
+                </div>
+                <div class="card-content">
+                    <h3 class="tour-title">Отдых на островах</h3>
+                    <p class="tour-destination">🇲🇻 Мальдивы</p>
+                    <div class="tour-price">
+                        <span class="price-number">120 000</span>
+                        <span class="price-currency">₽</span>
+                    </div>
+                </div>
+            </a>
+        </div>
+    </main>
+
+    <footer class="footer">
+        © 2026 Туристическое агентство. Тел: +7 (495) 123-45-67
+    </footer>
+</body>
+</html>

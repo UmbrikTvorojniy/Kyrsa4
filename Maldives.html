@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Мальдивы | Отдых на островах | Туристическое агентство</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f5f5f5;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .navbar {
+            background-color: #1e3a8a;
+            width: 100%;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .logo {
+            color: white;
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-size: 1.1rem;
+            font-weight: 500;
+            transition: opacity 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            opacity: 0.8;
+            text-decoration: underline;
+        }
+
+        .main-content {
+            flex: 1;
+            padding: 3rem 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        .three-columns {
+            display: flex;
+            gap: 1.5rem;
+            align-items: flex-start;
+            margin-bottom: 3rem;
+        }
+
+        .left-column {
+            flex: 0 0 280px;
+            width: 280px;
+        }
+
+        .left-column img {
+            width: 100%;
+            height: 380px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            object-fit: cover;
+            display: block;
+        }
+
+        .center-column {
+            flex: 1;
+            min-width: 300px;
+        }
+
+        .center-column img {
+            width: 100%;
+            height: 380px;
+            border-radius: 12px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+            display: block;
+            object-fit: cover;
+        }
+
+        .info-under-photo {
+            margin-top: 1.5rem;
+            background: white;
+            padding: 1.5rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .description-text {
+            flex: 1;
+            text-align: left;
+        }
+
+        .description-text p {
+            font-size: 1.2rem;
+            color: #1f2937;
+            line-height: 1.6;
+            font-weight: 500;
+            margin: 0;
+        }
+
+        .booking-section {
+            text-align: center;
+            min-width: 220px;
+        }
+
+        .price {
+            font-size: 2rem;
+            font-weight: 800;
+            color: #1e3a8a;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+        }
+
+        .price-number {
+            font-size: 2.3rem;
+        }
+
+        .price-currency {
+            font-size: 1.6rem;
+            font-weight: 600;
+        }
+
+        .btn-book {
+            display: inline-block;
+            background-color: #1e3a8a;
+            color: white;
+            padding: 12px 32px;
+            font-size: 1rem;
+            font-weight: 600;
+            border-radius: 50px;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            width: 100%;
+            text-align: center;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-book:hover {
+            background-color: #2e4a9e;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(30, 58, 138, 0.3);
+        }
+
+        .right-column {
+            flex: 0 0 280px;
+            width: 280px;
+        }
+
+        .right-column img {
+            width: 100%;
+            height: 380px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            object-fit: cover;
+            display: block;
+        }
+
+        .tips-section {
+            background: white;
+            border-radius: 20px;
+            padding: 2rem;
+            margin-top: 2rem;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.05);
+        }
+
+        .tips-section h2 {
+            font-size: 1.8rem;
+            color: #1e3a8a;
+            margin-bottom: 1.5rem;
+            border-left: 5px solid #1e3a8a;
+            padding-left: 20px;
+        }
+
+        .tips-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .tip-card {
+            background: #f8f9fa;
+            border-radius: 16px;
+            padding: 1.5rem;
+            transition: transform 0.3s ease;
+        }
+
+        .tip-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .tip-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .tip-card h3 {
+            font-size: 1.3rem;
+            color: #1e3a8a;
+            margin-bottom: 1rem;
+        }
+
+        .tip-card ul, .tip-card p {
+            color: #555;
+            line-height: 1.6;
+            margin-left: 1.2rem;
+        }
+
+        .tip-card li {
+            margin-bottom: 0.5rem;
+        }
+
+        .warning-box {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 1rem;
+            margin-top: 1.5rem;
+            border-radius: 8px;
+        }
+
+        .warning-box p {
+            color: #856404;
+            margin: 0;
+        }
+
+        .info-box {
+            background: #d1ecf1;
+            border-left: 4px solid #17a2b8;
+            padding: 1rem;
+            margin-top: 1rem;
+            border-radius: 8px;
+        }
+
+        .info-box p {
+            color: #0c5460;
+            margin: 0;
+        }
+
+        .footer {
+            background-color: #1e3a8a;
+            width: 100%;
+            padding: 1.5rem 2rem;
+            text-align: center;
+            color: white;
+            margin-top: auto;
+        }
+
+        @media (max-width: 1100px) {
+            .left-column, .right-column {
+                flex: 0 0 240px;
+                width: 240px;
+            }
+            .left-column img, .right-column img, .center-column img {
+                height: 340px;
+            }
+        }
+
+        @media (max-width: 968px) {
+            .three-columns {
+                flex-direction: column;
+            }
+            .left-column, .right-column {
+                width: 100%;
+                flex: auto;
+            }
+            .left-column img, .right-column img, .center-column img {
+                height: 300px;
+                width: 100%;
+            }
+            .info-under-photo {
+                flex-direction: column;
+                text-align: center;
+            }
+            .description-text {
+                text-align: center;
+            }
+            .booking-section {
+                width: 100%;
+            }
+            .tips-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .navbar {
+                flex-direction: column;
+                gap: 1rem;
+                padding: 1rem;
+            }
+            .nav-links {
+                gap: 1.5rem;
+            }
+            .logo {
+                font-size: 1.3rem;
+            }
+            .main-content {
+                padding: 1.5rem;
+            }
+            .tips-section {
+                padding: 1.5rem;
+            }
+            .tips-section h2 {
+                font-size: 1.4rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="logo">🧳 Туристическое агентство</div>
+        <ul class="nav-links">
+            <li><a href="Main.html">Главная</a></li>
+            <li><a href="Toors.html">Туры</a></li>
+            <li><a href="About.html">О нас</a></li>
+        </ul>
+    </nav>
+
+    <main class="main-content">
+        <div class="three-columns">
+            <div class="left-column">
+                <img src="x3n6m1yi2s8rji8gdogha12lp7zbvwkz.jpg" alt="Мальдивы пляж">
+            </div>
+            
+            <div class="center-column">
+                <img src="photo-1568727174680-7ae330b15345.jpg" alt="Отдых на Мальдивах">
+                <div class="info-under-photo">
+                    <div class="description-text">
+                        <p>🏝️ Роскошный отдых в океане</p>
+                    </div>
+                    <div class="booking-section">
+                        <div class="price">
+                            <span class="price-number">120 000</span>
+                            <span class="price-currency">₽</span>
+                        </div>
+                        <a href="#" class="btn-book" onclick="alert('✨ Спасибо за интерес к туру на Мальдивы! Наш менеджер свяжется с вами в течение 15 минут для подтверждения бронирования. ✨'); return false;">Забронировать</a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="right-column">
+                <img src="754610743138789.jpeg" alt="Мальдивы закат">
+            </div>
+        </div>
+
+        <div class="tips-section">
+            <h2>🏝️ Полезная информация для поездки на Мальдивы</h2>
+            
+            <div class="tips-grid">
+                <div class="tip-card">
+                    <div class="tip-icon">🧳</div>
+                    <h3>Что взять с собой?</h3>
+                    <ul>
+                        <li>👙 Купальники и пляжную одежду (несколько комплектов)</li>
+                        <li>🧢 Шляпу/кепку и солнцезащитные очки</li>
+                        <li>🧴 Солнцезащитный крем SPF 50+ (водостойкий)</li>
+                        <li>👗 Лёгкую одежду для ужинов (дресс-код в ресторанах)</li>
+                        <li>🩴 Пляжную обувь и сандалии для прогулок</li>
+                        <li>🤿 Маску, трубку и ласты (или арендуйте на месте)</li>
+                        <li>💊 Аптечку: пластыри, средства от укачивания, антигистаминные</li>
+                        <li>📷 Подводный фотоаппарат или водонепроницаемый чехол для телефона</li>
+                        <li>🔌 Адаптер для розеток (британский тип G)</li>
+                    </ul>
+                </div>
+
+                <div class="tip-card">
+                    <div class="tip-icon">ℹ️</div>
+                    <h3>Что нужно знать?</h3>
+                    <ul>
+                        <li>🛂 Виза: для россиян до 30 дней — бесплатно по прибытии</li>
+                        <li>💵 Валюта: мальдивская руфия (MVR), но везде принимают доллары</li>
+                        <li>🗣️ Язык: дивехи, но в отелях говорят по-английски</li>
+                        <li>🚤 Трансфер: гидросамолёт или скоростной катер (включён в тур)</li>
+                        <li>🍽️ Питание: популярны All Inclusive (завтрак, обед, ужин + напитки)</li>
+                        <li>👗 Дресс-код: на островах кроме своего отеля — закрытая одежда</li>
+                        <li>📶 Интернет: в отелях Wi-Fi хороший, на островах — местная SIM (Dhiraagu)</li>
+                    </ul>
+                </div>
+
+                <div class="tip-card">
+                    <div class="tip-icon">⚠️</div>
+                    <h3>Возможные проблемы и как их избежать</h3>
+                    <ul>
+                        <li>☀️ <strong>Солнечные ожоги</strong> — наносите крем каждые 2 часа, даже в воде.</li>
+                        <li>🦟 <strong>Комары и москиты</strong> — берите репеллент, особенно на закате.</li>
+                        <li>🌊 <strong>Сильное течение</strong> — купайтесь только в разрешённых местах.</li>
+                        <li>🍹 <strong>Алкоголь</strong> — только в отелях, на местные острова ввозить запрещено.</li>
+                        <li>📅 <strong>Сезон дождей</strong> (май-ноябрь) — лучше выбирать тур с гибкой датой.</li>
+                        <li>🚫 <strong>Запрещён ввоз</strong> — свинина, алкоголь (кроме отелей), порнография.</li>
+                    </ul>
+                </div>
+
+                <div class="tip-card">
+                    <div class="tip-icon">🐠</div>
+                    <h3>Чем заняться?</h3>
+                    <ul>
+                        <li>🤿 <strong>Дайвинг и снорклинг</strong> — рифы и скаты манта</li>
+                        <li>💆‍♀️ <strong>Спа-процедуры</strong> — лучшие в мире на воде</li>
+                        <li>🚤 <strong>Экскурсия на необитаемый остров</strong> — пикник на песчаной косе</li>
+                        <li>🐟 <strong>Рыбалка в океане</strong> — ловля тунца и марлина</li>
+                        <li>🌅 <strong>Закат на катере с дельфинами</strong> — незабываемые впечатления</li>
+                        <li>🏄‍♂️ <strong>Сёрфинг</strong> — на некоторых атоллах отличные волны</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="warning-box">
+                <p><strong>🚨 Важно!</strong> Мальдивы — мусульманская страна. Запрещено находиться в купальнике за пределами пляжа отеля (на улицах, в магазинах). Алкоголь продаётся только в отелях, на местные острова ввозить строго запрещено! В столице Мале нельзя появляться в открытой одежде.</p>
+            </div>
+
+            <div class="info-box">
+                <p><strong>💡 Лучшее время для поездки:</strong> декабрь-апрель — сухой сезон, идеально для дайвинга. Май-ноябрь — сезон дождей, но цены ниже, а во время дождей можно найти хорошие предложения.</p>
+            </div>
+
+            <div class="tips-grid" style="margin-top: 1.5rem;">
+                <div class="tip-card">
+                    <div class="tip-icon">💰</div>
+                    <h3>Примерные цены (в долларах)</h3>
+                    <ul>
+                        <li>🍹 Коктейль в баре: $12-18</li>
+                        <li>🍽️ Обед в ресторане отеля: $30-60</li>
+                        <li>🤿 Снорклинг с экскурсией: $40-80</li>
+                        <li>💆‍♀️ Спа-процедура: $100-250</li>
+                        <li>🚤 Экскурсия на катере: $50-150</li>
+                        <li>🎁 Сувениры (магнит, туника): $5-30</li>
+                    </ul>
+                </div>
+
+                <div class="tip-card">
+                    <div class="tip-icon">🏨</div>
+                    <h3>Типы размещения</h3>
+                    <ul>
+                        <li>🏝️ <strong>Beach Villa</strong> — вилла на пляже с выходом к океану</li>
+                        <li>🌊 <strong>Overwater Villa</strong> — легендарные виллы на воде с прямым спуском в лагуну</li>
+                        <li>🌟 <strong>Premium Villa</strong> — с私人ным бассейном и дворецким</li>
+                        <li>🏨 <strong>Local Island Guesthouse</strong> — бюджетно (но алкоголя нет)</li>
+                    </ul>
+                </div>
+
+                <div class="tip-card">
+                    <div class="tip-icon">🏛️</div>
+                    <h3>Природа и животные</h3>
+                    <ul>
+                        <li>🐠 <strong>Nurse sharks</strong> — дружелюбные акулы на атолле Алифу</li>
+                        <li>🐟 <strong>Manta rays</strong> — скаты манта, сезон с мая по ноябрь</li>
+                        <li>🐢 <strong>Морские черепахи</strong> — обитают почти у всех рифов</li>
+                        <li>🐬 <strong>Дельфины</strong> — часто сопровождают катера</li>
+                        <li>🌟 <strong>Биолюминесцентный планктон</strong> — светящееся море (Phosphorescent Bay)</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        © 2026 Туристическое агентство. Тел: +7 (495) 123-45-67
+    </footer>
+</body>
+</html>

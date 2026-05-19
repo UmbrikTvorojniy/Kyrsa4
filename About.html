@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>О нас | Туристическое агентство</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f5f5f5;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Синий прямоугольник (верхнее меню) */
+        .navbar {
+            background-color: #1e3a8a;
+            width: 100%;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: relative;
+            z-index: 10;
+        }
+
+        .logo {
+            color: white;
+            font-size: 1.5rem;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-size: 1.1rem;
+            font-weight: 500;
+            transition: opacity 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            opacity: 0.8;
+            text-decoration: underline;
+        }
+
+        /* Основной контент страницы "О нас" */
+        .about-main {
+            flex: 1;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 60px 20px;
+        }
+
+        .about-header {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .about-header h1 {
+            font-size: 2.8rem;
+            color: #1e3a8a;
+            margin-bottom: 20px;
+            position: relative;
+            display: inline-block;
+        }
+
+        .about-header h1:after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background-color: #1e3a8a;
+        }
+
+        .about-header p {
+            font-size: 1.2rem;
+            color: #666;
+            margin-top: 20px;
+        }
+
+        .about-content {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 40px;
+            margin-bottom: 60px;
+        }
+
+        .about-text {
+            flex: 1.5;
+            min-width: 280px;
+        }
+
+        .about-text h2 {
+            font-size: 1.8rem;
+            color: #1e3a8a;
+            margin-bottom: 20px;
+        }
+
+        .about-text p {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: #333;
+            margin-bottom: 20px;
+        }
+
+        .about-image {
+            flex: 1;
+            min-width: 280px;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .about-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .features {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+            justify-content: center;
+            margin-top: 40px;
+        }
+
+        .feature-card {
+            background: white;
+            padding: 30px;
+            border-radius: 16px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            flex: 1;
+            min-width: 200px;
+            transition: transform 0.3s ease;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .feature-card .emoji {
+            font-size: 3rem;
+            margin-bottom: 15px;
+        }
+
+        .feature-card h3 {
+            font-size: 1.3rem;
+            color: #1e3a8a;
+            margin-bottom: 10px;
+        }
+
+        .feature-card p {
+            color: #666;
+            font-size: 1rem;
+            line-height: 1.5;
+        }
+
+        .team-section {
+            margin-top: 60px;
+            text-align: center;
+        }
+
+        .team-section h2 {
+            font-size: 2rem;
+            color: #1e3a8a;
+            margin-bottom: 40px;
+        }
+
+        .team-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+            justify-content: center;
+        }
+
+        .team-card {
+            background: white;
+            border-radius: 16px;
+            padding: 25px;
+            width: 250px;
+            text-align: center;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .team-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .team-avatar {
+            width: 90px;
+            height: 90px;
+            background-color: #1e3a8a;
+            border-radius: 50%;
+            margin: 0 auto 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .team-avatar svg {
+            width: 60px;
+            height: 60px;
+            display: block;
+        }
+
+        .team-card h3 {
+            font-size: 1.2rem;
+            color: #1e3a8a;
+            margin-bottom: 5px;
+        }
+
+        .team-card p {
+            color: #888;
+            font-size: 0.9rem;
+        }
+
+        /* Блок с контактами */
+        .contacts-section {
+            background-color: #1e3a8a;
+            width: 100%;
+            padding: 2rem 2rem 1.5rem 2rem;
+            color: white;
+            margin-top: auto;
+        }
+
+        .contacts-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 2rem;
+        }
+
+        .contacts-info {
+            flex: 1;
+            min-width: 250px;
+        }
+
+        .contacts-info h3 {
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+            font-weight: 600;
+        }
+
+        .contacts-info p {
+            margin-bottom: 0.5rem;
+            font-size: 1rem;
+            line-height: 1.5;
+        }
+
+        .contacts-info .phone {
+            font-size: 1.2rem;
+            font-weight: bold;
+            margin-top: 0.5rem;
+        }
+
+        .social-links {
+            flex: 1;
+            min-width: 200px;
+        }
+
+        .social-links h3 {
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+            font-weight: 600;
+        }
+
+        .social-links a {
+            color: white;
+            text-decoration: none;
+            display: inline-block;
+            margin-right: 1rem;
+            margin-bottom: 0.5rem;
+            transition: opacity 0.3s ease;
+        }
+
+        .social-links a:hover {
+            opacity: 0.8;
+            text-decoration: underline;
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 1.5rem;
+            margin-top: 1rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.2);
+            font-size: 0.9rem;
+        }
+        .feature-card svg {
+            margin: 0 auto 15px;
+            display: block;
+        }
+
+        /* Адаптивность */
+        @media (max-width: 768px) {
+            .navbar {
+                flex-direction: column;
+                gap: 1rem;
+                padding: 1rem;
+            }
+            .nav-links {
+                gap: 1.5rem;
+            }
+            .logo {
+                font-size: 1.3rem;
+            }
+            .about-header h1 {
+                font-size: 2rem;
+            }
+            .about-text h2 {
+                font-size: 1.5rem;
+            }
+            .about-text p {
+                font-size: 1rem;
+            }
+            .contacts-container {
+                flex-direction: column;
+                text-align: center;
+                gap: 1rem;
+            }
+            .contacts-info, .social-links {
+                text-align: center;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .nav-links {
+                gap: 1rem;
+            }
+            .nav-links a {
+                font-size: 1rem;
+            }
+            .about-header h1 {
+                font-size: 1.6rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Верхнее меню (такое же как на главной) -->
+    <nav class="navbar">
+        <div class="logo">
+            🧳Туристическое агентство
+        </div>
+        <ul class="nav-links">
+            <li><a href="Main.html">Главная</a></li>
+            <li><a href="Toors.html">Туры</a></li>
+            <li><a href="About.html">О нас</a></li>
+        </ul>
+    </nav>
+
+    <!-- Основной контент страницы "О нас" -->
+    <main class="about-main">
+        <div class="about-header">
+            <h1>О нашем агентстве</h1>
+            <p>Ваш надежный проводник в мир путешествий</p>
+        </div>
+
+        <div class="about-content">
+            <div class="about-text">
+                <h2>Кто мы?</h2>
+                <p>Туристическое агентство — это команда профессионалов, которые искренне любят путешествия и знают о них всё. Мы помогаем нашим клиентам открывать мир с комфортом, безопасностью и яркими эмоциями.</p>
+                <p>Наша история началась в 2015 году, когда группа энтузиастов решила создать агентство, где каждый клиент чувствует себя особенным. С тех пор мы организовали более 10 000 путешествий по всему миру и помогли тысячам людей осуществить мечты об идеальном отдыхе.</p>
+                <p>Мы тщательно подбираем направления, отели, перелеты и экскурсии, чтобы каждый отпуск оставлял только приятные воспоминания. С нами вы можете быть уверены: ваш отдых будет организован на высшем уровне!</p>
+            </div>
+            <div class="about-image">
+                <img src="https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?w=500&h=350&fit=crop" alt="Путешественники" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22500%22 height=%22350%22 viewBox=%220 0 500 350%22%3E%3Crect width=%22500%22 height=%22350%22 fill=%22%23333%22/%3E%3Ctext x=%2250%25%22 y=%2250%25%22 text-anchor=%22middle%22 fill=%22white%22%3EНаша команда%3C/text%3E%3C/svg%3E'">
+            </div>
+        </div>
+
+    <div class="features">
+        <div class="feature-card">
+            <svg width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" style="margin: 0 auto 15px; display: block;">
+                <circle cx="24" cy="24" r="20" stroke="#1e3a8a" stroke-width="2" fill="none"/>
+                <ellipse cx="24" cy="24" rx="8" ry="20" stroke="#1e3a8a" stroke-width="2" fill="none"/>
+                <line x1="4" y1="24" x2="44" y2="24" stroke="#1e3a8a" stroke-width="2"/>
+                <circle cx="24" cy="24" r="3" fill="#FFD700"/>
+            </svg>
+            <h3>50+ стран</h3>
+            <p>Туры по всему миру: от экзотических островов до европейских столиц</p>
+        </div>
+        <div class="feature-card">
+            <svg width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" style="margin: 0 auto 15px; display: block;">
+                <circle cx="18" cy="16" r="7" stroke="#1e3a8a" stroke-width="2" fill="none"/>
+                <circle cx="30" cy="16" r="7" stroke="#1e3a8a" stroke-width="2" fill="none"/>
+                <path d="M8 38C8 30 13 26 18 26" stroke="#1e3a8a" stroke-width="2" fill="none"/>
+                <path d="M40 38C40 30 35 26 30 26" stroke="#1e3a8a" stroke-width="2" fill="none"/>
+                <circle cx="24" cy="28" r="5" stroke="#1e3a8a" stroke-width="2" fill="none"/>
+                <path d="M14 40C14 34 18 31 24 31" stroke="#1e3a8a" stroke-width="2" fill="none"/>
+                <path d="M34 40C34 34 30 31 24 31" stroke="#1e3a8a" stroke-width="2" fill="none"/>
+            </svg>
+            <h3>10 000+ туристов</h3>
+            <p>Довольных клиентов, которые путешествуют с нами снова и снова</p>
+        </div>
+        <div class="feature-card">
+            <svg width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" style="margin: 0 auto 15px; display: block;">
+                <polygon points="24,4 30,18 45,19 33,29 37,44 24,36 11,44 15,29 3,19 18,18" fill="#FFD700" stroke="#1e3a8a" stroke-width="1.5"/>
+            </svg>
+            <h3>4.9 / 5</h3>
+            <p>Средний рейтинг на основе более 3000 отзывов реальных клиентов</p>
+        </div>
+        <div class="feature-card">
+            <svg width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" style="margin: 0 auto 15px; display: block;">
+                <path d="M14 8H34L36 16L24 24L12 16L14 8Z" fill="#FFD700" stroke="#1e3a8a" stroke-width="2"/>
+                <rect x="20" y="24" width="8" height="12" fill="#1e3a8a" rx="2"/>
+                <path d="M16 36H32" stroke="#1e3a8a" stroke-width="2"/>
+                <path d="M24 36V42" stroke="#1e3a8a" stroke-width="2"/>
+                <circle cx="24" cy="12" r="2" fill="#1e3a8a"/>
+            </svg>
+            <h3>10+ лет опыта</h3>
+            <p>Работаем с 2015 года, знаем все тонкости туристического бизнеса</p>
+        </div>
+    </div>
+
+    <div class="team-section">
+        <h2>Наша команда</h2>
+        <div class="team-grid">
+            <div class="team-card">
+                <div class="team-avatar">
+                    <svg width="60" height="60" viewBox="0 0 60 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <circle cx="30" cy="30" r="28" fill="#1e3a8a"/>
+                        <circle cx="30" cy="22" r="8" fill="white"/>
+                        <path d="M18 42C18 36 22 32 30 32C38 32 42 36 42 42" stroke="white" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+                        <rect x="27" y="15" width="6" height="4" fill="#FFD700" rx="1"/>
+                    </svg>
+                </div>
+                <h3>Анна Петрова</h3>
+                <p>Основатель и CEO</p>
+            </div>
+            <div class="team-card">
+                <div class="team-avatar">
+                    <svg width="60" height="60" viewBox="0 0 60 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <circle cx="30" cy="30" r="28" fill="#1e3a8a"/>
+                        <rect x="22" y="18" width="16" height="12" fill="white" rx="2"/>
+                        <path d="M26 18L30 14L34 18" fill="white"/>
+                        <path d="M24 30L20 38H40L36 30" fill="white"/>
+                        <circle cx="30" cy="30" r="3" fill="#FFD700"/>
+                    </svg>
+                </div>
+                <h3>Иван Соколов</h3>
+                <p>Руководитель отдела туров</p>
+            </div>
+            <div class="team-card">
+                <div class="team-avatar">
+                    <svg width="60" height="60" viewBox="0 0 60 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <circle cx="30" cy="30" r="28" fill="#1e3a8a"/>
+                        <path d="M30 16L35 25L45 26L37 33L39 43L30 38L21 43L23 33L15 26L25 25L30 16Z" fill="white"/>
+                        <path d="M30 22L32 28L38 28L33 32L35 38L30 34L25 38L27 32L22 28L28 28Z" fill="#FFD700"/>
+                    </svg>
+                </div>
+                <h3>Мария Иванова</h3>
+                <p>Эксперт по Европе</p>
+            </div>
+            <div class="team-card">
+                <div class="team-avatar">
+                    <svg width="60" height="60" viewBox="0 0 60 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <circle cx="30" cy="30" r="28" fill="#1e3a8a"/>
+                        <path d="M20 44L30 18L40 44L35 40L30 44L25 40L20 44Z" fill="white"/>
+                        <circle cx="25" cy="35" r="3" fill="#FFD700"/>
+                        <circle cx="35" cy="35" r="3" fill="#FFD700"/>
+                    </svg>
+                </div>
+                <h3>Дмитрий Волков</h3>
+                <p>Эксперт по Азии</p>
+            </div>
+        </div>
+    </div>
+    </main>
+
+    <!-- Нижний блок с контактами (такой же как на главной) -->
+    <div class="contacts-section">
+        <div class="contacts-container">
+            <div class="contacts-info">
+                <h3>Контакты</h3>
+                <p>📍 Адрес: г. Москва, ул. Тверская, д. 15, офис 301</p>
+                <p>📞 Телефон: +7 (495) 123-45-67</p>
+                <p>✉ Email: info@travel-agency.ru</p>
+                <p>🕒 Режим работы: Пн-Пт 10:00 - 20:00, Сб 11:00 - 18:00</p>
+                <p class="phone">📱 Горячая линия: 8-800-555-35-35</p>
+            </div>
+        </div>
+        <div class="copyright">
+            © 2026 Туристическое агентство. Все права защищены.
+        </div>
+    </div>
+
+</body>
+</html>

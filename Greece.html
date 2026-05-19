@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Греция | Экскурсионный тур | Туристическое агентство</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f5f5f5;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .navbar {
+            background-color: #1e3a8a;
+            width: 100%;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .logo {
+            color: white;
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-size: 1.1rem;
+            font-weight: 500;
+            transition: opacity 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            opacity: 0.8;
+            text-decoration: underline;
+        }
+
+        .main-content {
+            flex: 1;
+            padding: 3rem 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        .three-columns {
+            display: flex;
+            gap: 1.5rem;
+            align-items: flex-start;
+            margin-bottom: 3rem;
+        }
+
+        .left-column {
+            flex: 0 0 280px;
+            width: 280px;
+        }
+
+        .left-column img {
+            width: 100%;
+            height: 380px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            object-fit: cover;
+            display: block;
+        }
+
+        .center-column {
+            flex: 1;
+            min-width: 300px;
+        }
+
+        .center-column img {
+            width: 100%;
+            height: 380px;
+            border-radius: 12px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+            display: block;
+            object-fit: cover;
+        }
+
+        .info-under-photo {
+            margin-top: 1.5rem;
+            background: white;
+            padding: 1.5rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .description-text {
+            flex: 1;
+            text-align: left;
+        }
+
+        .description-text p {
+            font-size: 1.2rem;
+            color: #1f2937;
+            line-height: 1.6;
+            font-weight: 500;
+            margin: 0;
+        }
+
+        .booking-section {
+            text-align: center;
+            min-width: 220px;
+        }
+
+        .price {
+            font-size: 2rem;
+            font-weight: 800;
+            color: #1e3a8a;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+        }
+
+        .price-number {
+            font-size: 2.3rem;
+        }
+
+        .price-currency {
+            font-size: 1.6rem;
+            font-weight: 600;
+        }
+
+        .btn-book {
+            display: inline-block;
+            background-color: #1e3a8a;
+            color: white;
+            padding: 12px 32px;
+            font-size: 1rem;
+            font-weight: 600;
+            border-radius: 50px;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            width: 100%;
+            text-align: center;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-book:hover {
+            background-color: #2e4a9e;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(30, 58, 138, 0.3);
+        }
+
+        .right-column {
+            flex: 0 0 280px;
+            width: 280px;
+        }
+
+        .right-column img {
+            width: 100%;
+            height: 380px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            object-fit: cover;
+            display: block;
+        }
+
+        /* Новая секция с советами */
+        .tips-section {
+            background: white;
+            border-radius: 20px;
+            padding: 2rem;
+            margin-top: 2rem;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.05);
+        }
+
+        .tips-section h2 {
+            font-size: 1.8rem;
+            color: #1e3a8a;
+            margin-bottom: 1.5rem;
+            border-left: 5px solid #1e3a8a;
+            padding-left: 20px;
+        }
+
+        .tips-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .tip-card {
+            background: #f8f9fa;
+            border-radius: 16px;
+            padding: 1.5rem;
+            transition: transform 0.3s ease;
+        }
+
+        .tip-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .tip-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .tip-card h3 {
+            font-size: 1.3rem;
+            color: #1e3a8a;
+            margin-bottom: 1rem;
+        }
+
+        .tip-card ul, .tip-card p {
+            color: #555;
+            line-height: 1.6;
+            margin-left: 1.2rem;
+        }
+
+        .tip-card li {
+            margin-bottom: 0.5rem;
+        }
+
+        .warning-box {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 1rem;
+            margin-top: 1.5rem;
+            border-radius: 8px;
+        }
+
+        .warning-box p {
+            color: #856404;
+            margin: 0;
+        }
+
+        .footer {
+            background-color: #1e3a8a;
+            width: 100%;
+            padding: 1.5rem 2rem;
+            text-align: center;
+            color: white;
+            margin-top: auto;
+        }
+
+        @media (max-width: 1100px) {
+            .left-column, .right-column {
+                flex: 0 0 240px;
+                width: 240px;
+            }
+            .left-column img, .right-column img, .center-column img {
+                height: 340px;
+            }
+        }
+
+        @media (max-width: 968px) {
+            .three-columns {
+                flex-direction: column;
+            }
+            .left-column, .right-column {
+                width: 100%;
+                flex: auto;
+            }
+            .left-column img, .right-column img, .center-column img {
+                height: 300px;
+                width: 100%;
+            }
+            .info-under-photo {
+                flex-direction: column;
+                text-align: center;
+            }
+            .description-text {
+                text-align: center;
+            }
+            .booking-section {
+                width: 100%;
+            }
+            .tips-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .navbar {
+                flex-direction: column;
+                gap: 1rem;
+                padding: 1rem;
+            }
+            .nav-links {
+                gap: 1.5rem;
+            }
+            .logo {
+                font-size: 1.3rem;
+            }
+            .main-content {
+                padding: 1.5rem;
+            }
+            .tips-section {
+                padding: 1.5rem;
+            }
+            .tips-section h2 {
+                font-size: 1.4rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="logo">🧳 Туристическое агентство</div>
+        <ul class="nav-links">
+            <li><a href="Main.html">Главная</a></li>
+            <li><a href="Toors.html">Туры</a></li>
+            <li><a href="About.html">О нас</a></li>
+        </ul>
+    </nav>
+
+    <main class="main-content">
+        <div class="three-columns">
+            <div class="left-column">
+                <img src="1384_1.png" alt="Греческая архитектура">
+            </div>
+            
+            <div class="center-column">
+                <img src="photo-1664112732671-877dc0030ba7.jpg" alt="Экскурсионный тур в Грецию">
+                <div class="info-under-photo">
+                    <div class="description-text">
+                        <p>🏛️ Знакомство с древней культурой и архитектурой</p>
+                    </div>
+                    <div class="booking-section">
+                        <div class="price">
+                            <span class="price-number">35 000</span>
+                            <span class="price-currency">₽</span>
+                        </div>
+                        <a href="#" class="btn-book"; return false;">Забронировать</a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="right-column">
+                <img src="istockphoto-636146924-612x612.jpg" alt="Греческие пейзажи">
+            </div>
+        </div>
+
+        <!-- Новая секция с советами и рекомендациями -->
+        <div class="tips-section">
+            <h2>📋 Полезная информация для поездки в Грецию</h2>
+            
+            <div class="tips-grid">
+                <!-- Что взять с собой -->
+                <div class="tip-card">
+                    <div class="tip-icon">🧳</div>
+                    <h3>Что взять с собой?</h3>
+                    <ul>
+                        <li>👕 Лёгкую одежду из натуральных тканей (лён, хлопок)</li>
+                        <li>🧥 Тёплую кофту или ветровку — вечерами прохладно</li>
+                        <li>👟 Удобную обувь для экскурсий (Акрополь требует много ходьбы!)</li>
+                        <li>🩴 Пляжную обувь для галечных пляжей</li>
+                        <li>🧴 Солнцезащитный крем SPF 50+ и шляпу</li>
+                        <li>💊 Аптечку: пластыри, средства от укачивания, антигистаминные</li>
+                        <li>🔌 Адаптер для розеток (европейский тип C/F)</li>
+                        <li>📱 Зарядное устройство и пауэрбанк</li>
+                    </ul>
+                </div>
+
+                <!-- Что нужно знать перед поездкой -->
+                <div class="tip-card">
+                    <div class="tip-icon">ℹ️</div>
+                    <h3>Что нужно знать?</h3>
+                    <ul>
+                        <li>🛂 Виза: Греция входит в Шенгенскую зону. Оформите визу заранее.</li>
+                        <li>💶 Валюта: Евро (EUR). Лучше иметь наличные — не везде принимают карты.</li>
+                        <li>🗣️ Язык: греческий, но в туристических зонах говорят по-английски.</li>
+                        <li>🚕 Транспорт: такси дёшево, но лучше договариваться о цене заранее.</li>
+                        <li>🍽️ Чаевые: 5-10% от счёта, если не включены в чек.</li>
+                        <li>⏰ Обед: сиеста с 15:00 до 17:00 — многие магазины закрыты.</li>
+                    </ul>
+                </div>
+
+                <!-- Возможные проблемы -->
+                <div class="tip-card">
+                    <div class="tip-icon">⚠️</div>
+                    <h3>Возможные проблемы и как их избежать</h3>
+                    <ul>
+                        <li>🔥 <strong>Жара летом</strong> — пейте много воды, носите головной убор, гуляйте утром и вечером.</li>
+                        <li>👛 <strong>Карманники</strong> — особенно в Афинах и на метро. Держите ценности в закрытой сумке.</li>
+                        <li>🚰 <strong>Вода из-под крана</strong> — на островах пить не рекомендуется (только бутилированная).</li>
+                        <li>🚗 <strong>Аренда авто</strong> — будьте осторожны на горных дорогах, страховка обязательна.</li>
+                        <li>📶 <strong>Интернет</strong> — покупайте местную SIM-карту (Cosmote, Vodafone GR).</li>
+                        <li>🍴 <strong>Ресторанные счета</strong> — всегда проверяйте чек, иногда добавляют «туристический сбор».</li>
+                    </ul>
+                </div>
+
+                <!-- Местная кухня -->
+                <div class="tip-card">
+                    <div class="tip-icon">🍽️</div>
+                    <h3>Что попробовать?</h3>
+                    <ul>
+                        <li>🥙 <strong>Гирос</strong> — греческий шаурма с мясом и соусом дзадзыки</li>
+                        <li>🥗 <strong>Греческий салат</strong> — настоящий, с большим куском феты</li>
+                        <li>🐟 <strong>Свежая рыба и морепродукты</strong> — на побережье лучшие таверны</li>
+                        <li>🍆 <strong>Муссака</strong> — запеканка из баклажанов с мясом и соусом бешамель</li>
+                        <li>🍯 <strong>Греческий йогурт с мёдом и орехами</strong> — идеальный десерт</li>
+                        <li>🥃 <strong>Узо</strong> — анисовая водка, пьётся со льдом и водой</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Важное предупреждение -->
+            <div class="warning-box">
+                <p><strong>🚨 Важно!</strong> В туристический сезон (июнь-сентябрь) температура может достигать +40°C. Планируйте экскурсии на утро или вечер, носите лёгкую светлую одежду и всегда имейте при себе бутылку воды. На Акрополь лучше приходить к открытию (08:00), чтобы избежать очередей и жары.</p>
+            </div>
+
+            <!-- Дополнительные рекомендации -->
+            <div class="tips-grid" style="margin-top: 1.5rem;">
+                <div class="tip-card">
+                    <div class="tip-icon">💰</div>
+                    <h3>Бюджет на день (в евро)</h3>
+                    <ul>
+                        <li><strong>Эконом:</strong> 30-50€ (хостел, сувлаки, общественный транспорт)</li>
+                        <li><strong>Средний:</strong> 70-120€ (отель 3*, обед в таверне, экскурсии)</li>
+                        <li><strong>Комфорт:</strong> 150-250€ (хороший отель, ужин с морепродуктами, такси)</li>
+                    </ul>
+                </div>
+
+                <div class="tip-card">
+                    <div class="tip-icon">🚌</div>
+                    <h3>Транспортные советы</h3>
+                    <ul>
+                        <li>🚇 В Афинах удобное метро — билет 1,20€ на 90 минут</li>
+                        <li>⛴️ Паромы между островами: бронируйте заранее на ferryhopper.com</li>
+                        <li>🚌 Междугородные автобусы (KTEL) — дёшево и комфортно</li>
+                        <li>🚲 На многих островах можно арендовать велосипед или квадроцикл</li>
+                    </ul>
+                </div>
+
+                <div class="tip-card">
+                    <div class="tip-icon">🏛️</div>
+                    <h3>Обязательные места</h3>
+                    <ul>
+                        <li>🗿 Акрополь и Парфенон (Афины)</li>
+                        <li>🌅 Закат в Ойе (Санторини)</li>
+                        <li>🏯 Кносский дворец (Крит)</li>
+                        <li>⛪ Белые домики Миконоса</li>
+                        <li>🏟️ Древний театр Эпидавра</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        © 2026 Туристическое агентство. Тел: +7 (495) 123-45-67
+    </footer>
+
+    <script>
+        document.querySelector('.btn-book')?.addEventListener('click', function(e) {
+            e.preventDefault();
+            alert('✨ Спасибо за интерес к туру в Грецию! Наш менеджер свяжется с вами в течение 15 минут для подтверждения бронирования. ✨');
+        });
+    </script>
+</body>
+</html>
